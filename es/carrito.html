@@ -368,7 +368,7 @@
 </div>
 
   <a href="#" id="checkout-btn" class="btn-checkout" onclick="goToCheckout()">Ir a la caja</a>
-  <a href="/en/" style="display:block; text-align:center; margin-top:25px; color:#666;">← Seguir comprando</a>
+  <a href="/es/" style="display:block; text-align:center; margin-top:25px; color:#666;">← Seguir comprando</a>
 </main>
 
  <!-- JAVASCRIPT: HAMBURGUESA + SIDEBAR -->
@@ -442,10 +442,24 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 0);
   }
 
+function hasPack() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  return cart.some(item => {
+    const name = (item.name || '').toLowerCase();
+    const id   = (item.id || '').toLowerCase();
+    const url  = (item.url || '').toLowerCase();
+    return name.includes('pack') || id.includes('pack') || url.includes('/pack-') || url.includes('pack-');
+  });
+}
   
 function calculateShipping(destination, bottleCount) {
   if (!destination) {
     return { cost: null, message: 'Selecciona un destino para ver el coste de envío' };
+  }
+
+  // Si hay al menos un pack → envío gratis siempre (en Alemania)
+  if (hasPack() && destination === 'DE') {
+    return { cost: 0, message: 'Envío gratuito (incluye pack)' };
   }
 
   if (destination === 'DE') {
@@ -483,15 +497,15 @@ function updateCartTotals() {
 
   // Hint "Añade X botellas más..."
   if (freeShippingHint) {
-    if (destination === 'DE' && bottles < 12 && bottles > 0) {
-      const remaining = 12 - bottles;
-      freeShippingHint.textContent = `Añade ${remaining} botella${remaining === 1 ? '' : 's'} más y obtén envío gratuito`;
-      freeShippingHint.style.display = 'block';
-    } else {
-      freeShippingHint.style.display = 'none';
-      freeShippingHint.textContent = '';
-    }
+  if (destination === 'DE' && bottles < 12 && bottles > 0 && !hasPack()) {
+    const remaining = 12 - bottles;
+    freeShippingHint.textContent = `Añade ${remaining} botella${remaining === 1 ? '' : 's'} más y obtén envío gratuito`;
+    freeShippingHint.style.display = 'block';
+  } else {
+    freeShippingHint.style.display = 'none';
+    freeShippingHint.textContent = '';
   }
+}
 
   // Actualizar total
   const shippingCost = result.cost || 0;
