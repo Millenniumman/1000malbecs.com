@@ -436,9 +436,24 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   
+function hasPack() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  return cart.some(item => {
+    const name = (item.name || '').toLowerCase();
+    const id   = (item.id || '').toLowerCase();
+    const url  = (item.url || '').toLowerCase();
+    return name.includes('pack') || id.includes('pack') || url.includes('/pack-') || url.includes('pack-');
+  });
+}
+
 function calculateShipping(destination, bottleCount) {
   if (!destination) {
     return { cost: null, message: 'Selecciona un destino para ver el coste de envío' };
+  }
+
+  // Si hay al menos un pack → envío gratis siempre (en Alemania)
+  if (hasPack() && destination === 'DE') {
+    return { cost: 0, message: 'Envío gratuito (incluye pack)' };
   }
 
   if (destination === 'DE') {
