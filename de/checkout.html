@@ -1019,7 +1019,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const freeByPack = hasPack();
   if (!isClickAndCollect && destination === 'DE' && bottles < 12 && bottles > 0 && !freeByPack) {
     const remaining = 12 - bottles;
-    freeHint.textContent = `Añade ${remaining} botella${remaining === 1 ? '' : 's'} más para obtener envío sin cargo`;
+    freeHint.textContent = `Noch ${remaining} Flasche${remaining === 1 ? '' : 'n'} hinzufügen und Versandkostenfrei erhalten`;
     freeHint.style.display = 'block';
   } else {
     freeHint.style.display = 'none';
