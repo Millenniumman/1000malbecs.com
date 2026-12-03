@@ -49,6 +49,15 @@ function getLang() {
   return 'es';
 }
 
+function hasPack() {
+  return cart.some(item => {
+    const name = (item.name || '').toLowerCase();
+    const id   = (item.id || '').toLowerCase();
+    const url  = (item.url || '').toLowerCase();
+    return name.includes('pack') || id.includes('pack') || url.includes('pack-') || url.includes('/pack-');
+  });
+}
+
 function updateCartCount() {
   const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
   document.querySelectorAll('.cart-count, #cart-count, #cart-count-mobile').forEach(el => {
@@ -105,7 +114,8 @@ function renderMiniCartItems() {
 
   container.innerHTML = html;
 
-  const shipping = totalBottles >= 12 ? 0 : 6.99;
+  const freeByPack = hasPack();
+  const shipping = (totalBottles >= 12 || freeByPack) ? 0 : 6.99;
   const finalTotal = subtotal + shipping;
   const missingForFree = Math.max(0, 12 - totalBottles);
 
@@ -113,7 +123,7 @@ function renderMiniCartItems() {
 
   document.getElementById('mini-cart-total').innerHTML = `
     ${t.subtotal}: <strong>€${subtotal.toFixed(2)}</strong><br>
-    ${missingForFree > 0 
+    ${(missingForFree > 0 && !freeByPack)
       ? `<small style="color:#e67e22;">${t.freeShippingCondition.replace('{missing}', missingForFree)}</small>` 
       : `<strong style="color:#27ae60;">${t.freeShipping}</strong>`}
     <hr style="margin:10px 0;">
@@ -177,7 +187,8 @@ function renderCart() {
       </div>`;
   });
 
-  const shippingCost = totalBottles >= 12 ? 0 : 6.99;
+  const freeByPack = hasPack();
+  const shippingCost = (totalBottles >= 12 || freeByPack) ? 0 : 6.99;
   const finalTotal = subtotal + shippingCost;
 
   container.innerHTML = html;
@@ -190,7 +201,7 @@ function renderCart() {
           ? `<strong style="color:#27ae60;">${t.freeShipping}</strong>` 
           : `${t.shippingToGermany} <strong>€6.99</strong>`}
       </div>
-      ${totalBottles < 12 
+     ${(totalBottles < 12 && !freeByPack)
         ? `<p style="color:#e67e22; font-size:0.95em;">${t.freeShippingCondition.replace('{missing}', 12 - totalBottles)}</p>` 
         : ''}
       <hr>
@@ -267,7 +278,7 @@ function calculateTotal() {
     subtotal += price * qty;
     bottles += qty;
   });
-  const shipping = bottles >= 12 ? 0 : 6.99;
+  const shipping = (bottles >= 12 || hasPack()) ? 0 : 6.99;
   return subtotal + shipping;
 }
 function goToCheckout() {
@@ -338,7 +349,7 @@ function renderCheckoutCart() {
       </div>`;
   });
 
-  const shippingCost = totalBottles >= 12 ? 0 : 6.99;
+  const shippingCost = (totalBottles >= 12 || hasPack()) ? 0 : 6.99;
   const finalTotal = subtotal + shippingCost;
 
   container.innerHTML = html;
