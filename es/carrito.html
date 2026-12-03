@@ -491,15 +491,16 @@ function updateCartTotals() {
 
   // Hint "Añade X botellas más..."
   if (freeShippingHint) {
-    if (destination === 'DE' && bottles < 12 && bottles > 0) {
-      const remaining = 12 - bottles;
-      freeShippingHint.textContent = `Añade ${remaining} botella${remaining === 1 ? '' : 's'} más y obtén envío gratuito`;
-      freeShippingHint.style.display = 'block';
-    } else {
-      freeShippingHint.style.display = 'none';
-      freeShippingHint.textContent = '';
-    }
+  // No mostrar el hint si ya hay un pack o si ya llegó a 12 botellas
+  if (destination === 'DE' && bottles < 12 && bottles > 0 && !hasPack()) {
+    const remaining = 12 - bottles;
+    freeShippingHint.textContent = `Añade ${remaining} botella${remaining === 1 ? '' : 's'} más y obtén envío gratuito`;
+    freeShippingHint.style.display = 'block';
+  } else {
+    freeShippingHint.style.display = 'none';
+    freeShippingHint.textContent = '';
   }
+}
 
   // Actualizar total
   const shippingCost = result.cost || 0;
