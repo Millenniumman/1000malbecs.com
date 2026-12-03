@@ -501,6 +501,17 @@ function trackContact(method) {
   <script src="https://www.paypal.com/sdk/js?client-id=AXLHiDeAghAwl3asPmswAfodoDC_uK8nXCFaqhCt2EkEUJ9BBqu4Wr5gIJ9ebhKC3jznaAjgUOAeUlhB&currency=EUR"></script>
 <script>
 let isClickAndCollect = false;
+
+function hasPack() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  return cart.some(item => {
+    const name = (item.name || '').toLowerCase();
+    const id   = (item.id || '').toLowerCase();
+    const url  = (item.url || '').toLowerCase();
+    return name.includes('pack') || id.includes('pack') || url.includes('pack-') || url.includes('/pack-');
+  });
+}
+  
 function getCurrentShippingAndTotal() {
   const destination = document.getElementById('checkout-destination')?.value || '';
   const cart = JSON.parse(localStorage.getItem('cart')) || [];
@@ -513,8 +524,9 @@ function getCurrentShippingAndTotal() {
 
   let shipping = 0;
   if (!isClickAndCollect && destination) {
+    const freeByPack = hasPack();
     if (destination === 'DE') {
-      shipping = bottles >= 12 ? 0 : 6.99;
+      shipping = (bottles >= 12 || freeByPack) ? 0 : 6.99;
     } else if (destination === 'EU') {
       shipping = 18.99;
     }
@@ -1045,17 +1057,19 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function calculateShipping() {
-    if (isClickAndCollect) return { cost: 0 };
+  if (isClickAndCollect) return { cost: 0 };
 
-    const destination = getCurrentDestination();
-    if (!destination) return { cost: null };
+  const destination = getCurrentDestination();
+  if (!destination) return { cost: null };
 
-    const bottles = getBottleCount();
-    if (destination === 'DE') {
-      return { cost: bottles >= 12 ? 0 : 6.99 };
-    }
-    return { cost: 18.99 };
+  const bottles = getBottleCount();
+  const freeByPack = hasPack();
+
+  if (destination === 'DE') {
+    return { cost: (bottles >= 12 || freeByPack) ? 0 : 6.99 };
   }
+  return { cost: 18.99 };
+}
 
   function updateCheckoutTotals() {
     const bottles = getBottleCount();
@@ -1074,14 +1088,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (freeHint) {
-      if (!isClickAndCollect && destination === 'DE' && bottles < 12 && bottles > 0) {
-        const remaining = 12 - bottles;
-        freeHint.textContent = `Añade ${remaining} botella${remaining === 1 ? '' : 's'} más para obtener envío sin cargo`;
-        freeHint.style.display = 'block';
-      } else {
-        freeHint.style.display = 'none';
-      }
-    }
+  const freeByPack = hasPack();
+  if (!isClickAndCollect && destination === 'DE' && bottles < 12 && bottles > 0 && !freeByPack) {
+    const remaining = 12 - bottles;
+    freeHint.textContent = `Añade ${remaining} botella${remaining === 1 ? '' : 's'} más para obtener envío sin cargo`;
+    freeHint.style.display = 'block';
+  } else {
+    freeHint.style.display = 'none';
+  }
+}
 
     const shippingCost = result.cost || 0;
     if (totalEl) totalEl.textContent = '€' + (subtotal + shippingCost).toFixed(2);
