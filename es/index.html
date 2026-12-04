@@ -733,7 +733,7 @@
         setInterval(() => moveTweet(1), 5000);
     }
 
-    function initRecentCarousel() {
+        function initRecentCarousel() {
         const recentCarousel = document.querySelector('.recently-added-carousel');
         if (!recentCarousel) return;
 
@@ -778,35 +778,7 @@
                 }
             }, 500);
         }
-        // ========== PACKS CAROUSEL ==========
-        let currentPack = 0;
-        function movePacks(direction) {
-          const container = document.querySelector('.packs-container');
-          if (!container) return;
-    
-          const cards = container.querySelectorAll('.pack-card');
-          if (cards.length === 0) return;
-    
-          currentPack += direction;
-          if (currentPack < 0) currentPack = cards.length - 1;
-          if (currentPack >= cards.length) currentPack = 0;
-    
-          const card = cards[0];
-          const style = window.getComputedStyle(card);
-          const gap = parseFloat(style.marginRight) || 20;
-          const cardWidth = card.offsetWidth + gap;
-    
-          container.style.transform = `translateX(-${currentPack * cardWidth}px)`;
-        }
-    
-        // Opcional: auto-scroll cada 5 segundos
-        document.addEventListener('DOMContentLoaded', function() {
-          setInterval(() => {
-            if (document.querySelector('.packs-container')) {
-              movePacks(1);
-            }
-          }, 5000);
-        });
+
         let autoScrollInterval = setInterval(() => moveRecent(1), 5000);
         recentCarousel.addEventListener('mouseenter', () => clearInterval(autoScrollInterval));
         recentCarousel.addEventListener('mouseleave', () => {
@@ -820,6 +792,30 @@
     }
     document.addEventListener('DOMContentLoaded', initRecentCarousel);
 
+    // ========== PACKS CAROUSEL (fuera de cualquier función) ==========
+    let currentPack = 0;
+    function movePacks(direction) {
+      const container = document.querySelector('.packs-container');
+      if (!container) return;
+
+      const cards = container.querySelectorAll('.pack-card');
+      if (cards.length === 0) return;
+
+      currentPack += direction;
+      if (currentPack < 0) currentPack = cards.length - 1;
+      if (currentPack >= cards.length) currentPack = 0;
+
+      const cardWidth = cards[0].offsetWidth + 20;
+      container.style.transition = 'transform 0.4s ease';
+      container.style.transform = `translateX(-${currentPack * cardWidth}px)`;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const prev = document.querySelector('.packs-nav button:first-child');
+      const next = document.querySelector('.packs-nav button:last-child');
+      if (prev) prev.addEventListener('click', () => movePacks(-1));
+      if (next) next.addEventListener('click', () => movePacks(1));
+    });
     if (window.innerWidth <= 768) {
         const infoIcons = document.querySelectorAll('.info-icon');
         infoIcons.forEach(icon => {
