@@ -256,7 +256,7 @@
 
       <!-- Pack Valle de Uco -->
       <div class="product-card pack-card" style="min-width:220px; flex-shrink:0;">
-        <img src="/image/small/pack-valle-de-uco-6-botellas.jpg" alt="Pack Valle de Uco 6 botellas" onerror="this.src='/images/small/placeholder.jpg';">
+        <img src="/images/small/pack-valle-de-uco-6-botellas.jpg" alt="Pack Valle de Uco 6 botellas" onerror="this.src='/images/small/placeholder.jpg';">
         <h3>Pack Valle de Uco<br>6 botellas</h3>
         <p class="price"><strong>€ 143.44</strong></p>
         <p class="shipping-note" style="color:#27ae60; font-weight:600;">Envío gratis</p>
@@ -265,7 +265,7 @@
 
       <!-- Pack Valles Calchaquíes -->
       <div class="product-card pack-card" style="min-width:220px; flex-shrink:0;">
-        <img src="/image/small/pack-valles-calchaquies-6-botellas.jpg" alt="Pack Valles Calchaquíes" onerror="this.src='/images/small/placeholder.jpg';">
+        <img src="/images/small/pack-valles-calchaquies-6-botellas.jpg" alt="Pack Valles Calchaquíes" onerror="this.src='/images/small/placeholder.jpg';">
         <h3>Pack Valles Calchaquíes<br>6 botellas</h3>
         <p class="price"><strong>€ 99.42</strong></p>
         <p class="shipping-note" style="color:#27ae60; font-weight:600;">Envío gratis</p>
@@ -274,7 +274,7 @@
 
       <!-- Pack Luján de Cuyo / Agrelo -->
       <div class="product-card pack-card" style="min-width:220px; flex-shrink:0;">
-        <img src="/image/small/pack-lujan-de-cuyo-agrelo-6-botellas.jpg" alt="Pack Luján de Cuyo Agrelo" onerror="this.src='/images/small/placeholder.jpg';">
+        <img src="/images/small/pack-lujan-de-cuyo-agrelo-6-botellas.jpg" alt="Pack Luján de Cuyo Agrelo" onerror="this.src='/images/small/placeholder.jpg';">
         <h3>Pack Luján de Cuyo / Agrelo<br>6 botellas</h3>
         <p class="price"><strong>€ 118.69</strong></p>
         <p class="shipping-note" style="color:#27ae60; font-weight:600;">Envío gratis</p>
@@ -283,7 +283,7 @@
 
       <!-- Pack San Rafael -->
       <div class="product-card pack-card" style="min-width:220px; flex-shrink:0;">
-        <img src="/image/small/pack-san-rafael-6-botellas.jpg" alt="Pack San Rafael" onerror="this.src='/images/small/placeholder.jpg';">
+        <img src="/images/small/pack-san-rafael-6-botellas.jpg" alt="Pack San Rafael" onerror="this.src='/images/small/placeholder.jpg';">
         <h3>Pack San Rafael<br>6 botellas</h3>
         <p class="price"><strong>€ 66.14</strong></p>
         <p class="shipping-note" style="color:#27ae60; font-weight:600;">Envío gratis</p>
@@ -292,7 +292,7 @@
 
       <!-- Pack Patagonia Malma -->
       <div class="product-card pack-card" style="min-width:220px; flex-shrink:0;">
-        <img src="/image/small/pack-patagonia-malma-3-botellas.jpg" alt="Pack Patagonia Malma" onerror="this.src='/images/small/placeholder.jpg';">
+        <img src="/images/small/pack-patagonia-malma-3-botellas.jpg" alt="Pack Patagonia Malma" onerror="this.src='/images/small/placeholder.jpg';">
         <h3>Pack Patagonia Malma<br>3 botellas</h3>
         <p class="price"><strong>€ 71.56</strong></p>
         <p class="shipping-note" style="color:#27ae60; font-weight:600;">Envío gratis</p>
@@ -301,7 +301,7 @@
 
       <!-- Pack Malbecs de Altura -->
       <div class="product-card pack-card" style="min-width:220px; flex-shrink:0;">
-        <img src="/image/small/pack-malbecs-de-altura-6-botellas.jpg" alt="Pack Malbecs de Altura" onerror="this.src='/images/small/placeholder.jpg';">
+        <img src="/images/small/pack-malbecs-de-altura-6-botellas.jpg" alt="Pack Malbecs de Altura" onerror="this.src='/images/small/placeholder.jpg';">
         <h3>Pack Malbecs de Altura<br>6 botellas</h3>
         <p class="price"><strong>€ 135.00</strong></p>
         <p class="shipping-note" style="color:#27ae60; font-weight:600;">Envío gratis</p>
@@ -778,20 +778,35 @@
                 }
             }, 500);
         }
+        // ========== PACKS CAROUSEL ==========
         let currentPack = 0;
         function movePacks(direction) {
-            const container = document.querySelector('.packs-container');
-                 if (!container) return;
-                    const cards = container.querySelectorAll('.pack-card');
-                 if (cards.length === 0) return;
-
-                    currentPack += direction;
-                 if (currentPack < 0) currentPack = cards.length - 1;
-                 if (currentPack >= cards.length) currentPack = 0;
-
-            const cardWidth = cards[0].offsetWidth + 20;
-                container.style.transform = `translateX(-${currentPack * cardWidth}px)`;
-    }
+          const container = document.querySelector('.packs-container');
+          if (!container) return;
+    
+          const cards = container.querySelectorAll('.pack-card');
+          if (cards.length === 0) return;
+    
+          currentPack += direction;
+          if (currentPack < 0) currentPack = cards.length - 1;
+          if (currentPack >= cards.length) currentPack = 0;
+    
+          const card = cards[0];
+          const style = window.getComputedStyle(card);
+          const gap = parseFloat(style.marginRight) || 20;
+          const cardWidth = card.offsetWidth + gap;
+    
+          container.style.transform = `translateX(-${currentPack * cardWidth}px)`;
+        }
+    
+        // Opcional: auto-scroll cada 5 segundos
+        document.addEventListener('DOMContentLoaded', function() {
+          setInterval(() => {
+            if (document.querySelector('.packs-container')) {
+              movePacks(1);
+            }
+          }, 5000);
+        });
         let autoScrollInterval = setInterval(() => moveRecent(1), 5000);
         recentCarousel.addEventListener('mouseenter', () => clearInterval(autoScrollInterval));
         recentCarousel.addEventListener('mouseleave', () => {
