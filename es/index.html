@@ -793,61 +793,60 @@
     document.addEventListener('DOMContentLoaded', initRecentCarousel);
 
     // ========== PACKS CAROUSEL (fuera de cualquier función) ==========
-    let currentPack = 0;
-    function movePacks(direction) {
+     // ========== PACKS CAROUSEL INFINITO ==========
+    function initPacksCarousel() {
       const container = document.querySelector('.packs-container');
       if (!container) return;
 
-      const cards = container.querySelectorAll('.pack-card');
-      if (cards.length === 0) return;
+      const originalCards = Array.from(container.querySelectorAll('.pack-card'));
+      if (originalCards.length === 0) return;
 
-      currentPack += direction;
-      if (currentPack < 0) currentPack = cards.length - 1;
-      if (currentPack >= cards.length) currentPack = 0;
+      // Clonar cards para el loop infinito
+      originalCards.forEach(card => {
+        container.appendChild(card.cloneNode(true));
+      });
+      originalCards.slice().reverse().forEach(card => {
+        container.insertBefore(card.cloneNode(true), container.firstChild);
+      });
 
-      const cardWidth = cards[0].offsetWidth + 20;
-      container.style.transition = 'transform 0.4s ease';
-      container.style.transform = `translateX(-${currentPack * cardWidth}px)`;
-    }
+      const allCards = container.querySelectorAll('.pack-card');
+      const totalOriginal = originalCards.length;
+      let currentPack = totalOriginal; // empezamos en la primera card real
 
-    document.addEventListener('DOMContentLoaded', function() {
+      function updatePosition(animate = true) {
+        const cardWidth = allCards[0].offsetWidth + 20;
+        container.style.transition = animate ? 'transform 0.4s ease' : 'none';
+        container.style.transform = `translateX(-${currentPack * cardWidth}px)`;
+      }
+
+      function movePacks(direction) {
+        currentPack += direction;
+        updatePosition(true);
+
+        // Reset silencioso cuando llegamos a los clones
+        setTimeout(() => {
+          if (currentPack >= totalOriginal * 2) {
+            currentPack = totalOriginal;
+            updatePosition(false);
+          } else if (currentPack < totalOriginal) {
+            currentPack = totalOriginal * 2 - 1;
+            updatePosition(false);
+          }
+        }, 400);
+      }
+
+      // Botones
       const prev = document.querySelector('.packs-nav button:first-child');
       const next = document.querySelector('.packs-nav button:last-child');
       if (prev) prev.addEventListener('click', () => movePacks(-1));
       if (next) next.addEventListener('click', () => movePacks(1));
-    });
-    if (window.innerWidth <= 768) {
-        const infoIcons = document.querySelectorAll('.info-icon');
-        infoIcons.forEach(icon => {
-            ['click', 'touchstart'].forEach(eventType => {
-                icon.addEventListener(eventType, (e) => {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    const overlayId = icon.getAttribute('data-overlay-id');
-                    const overlay = document.querySelector(`.overlay[data-overlay-id="${overlayId}"]`);
-                    if (!overlay) return;
-                    const isActive = overlay.classList.contains('active');
-                    document.querySelectorAll('.overlay.active').forEach(ov => { ov.classList.remove('active'); });
-                    if (!isActive) { overlay.classList.add('active'); }
-                }, { passive: false });
-            });
-        });
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.product-card') && !e.target.closest('.info-icon')) {
-                document.querySelectorAll('.overlay.active').forEach(overlay => { overlay.classList.remove('active'); });
-            }
-        });
+
+      // Posición inicial
+      updatePosition(false);
     }
 
-    document.querySelectorAll('.buy-button').forEach(button => {
-        button.addEventListener('click', (e) => { e.stopPropagation(); });
-    });
-
-    const searchInput = document.querySelector('.search-input');
-    const suggestionsList = document.querySelector('.search-suggestions');
-    let allWines = [];
-    const currentLang = window.location.pathname.match(/\/(es|de|en)\//)?.[1] || 'es';
-
+    document.addEventListener('DOMContentLoaded', initPacksCarousel);
+    
     function adjustUrlForLanguage(url, lang) {
         if (!url) return '#';
         if (url.startsWith('/vinos/')) return `/${lang}${url}`;
