@@ -778,7 +778,20 @@
                 }
             }, 500);
         }
+        let currentPack = 0;
+        function movePacks(direction) {
+            const container = document.querySelector('.packs-container');
+                 if (!container) return;
+                    const cards = container.querySelectorAll('.pack-card');
+                 if (cards.length === 0) return;
 
+                    currentPack += direction;
+                 if (currentPack < 0) currentPack = cards.length - 1;
+                 if (currentPack >= cards.length) currentPack = 0;
+
+            const cardWidth = cards[0].offsetWidth + 20;
+                container.style.transform = `translateX(-${currentPack * cardWidth}px)`;
+    }
         let autoScrollInterval = setInterval(() => moveRecent(1), 5000);
         recentCarousel.addEventListener('mouseenter', () => clearInterval(autoScrollInterval));
         recentCarousel.addEventListener('mouseleave', () => {
