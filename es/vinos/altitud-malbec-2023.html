@@ -66,7 +66,7 @@
     "priceCurrency": "EUR",
     "price": "20.90",
     "priceValidUntil": "2026-12-31",
-    "availability": "https://schema.org/OutOfStock",
+    "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
     "seller": {
       "@type": "Organization",
@@ -156,26 +156,20 @@
       </div>
 
       
-<!-- SHIPPING INFO COMPACTA -->
-        <div class="shipping" style="margin: 20px 0 28px; padding: 13px 16px; background: #f0f9f0; border-left: 4px solid #4CAF50; font-size: 14.5px; color: #2e5c2e;">
-  <!-- Disponibilidad visible -->
-  
-    <p style="color: #f57c00; font-weight: 600; font-size: 16px;">⏳ Por encargo – Entrega en 7-14 días</p>
-  
-  <strong>Envío:</strong> Alemania 6,99 € (gratis desde 12 botellas) • Resto de Europa 18,99 € fijo<br>
-  <small><strong>No vendemos alcohol a menores de 18 años.</strong> Control de edad en la entrega 
-    • <a href="/es/faq.html" target="_blank" style="color: #2e7d32;">+info</a>
-  </small>
-</div>
+   
+  <!-- in_stock (default) -->
+  <div class="availability-badge in-stock">
+    En stock (3-4 días hábiles)
+  </div>
+  <button class="btn-add-to-cart"
+    data-id="altitud-malbec-2023"
+    data-name="Altitud Malbec 2023"
+    data-price="20.90/botella(0.75L)"
+    data-image="https://www.1000malbecs.com/images/large/altitud-malbec-2023.jpg"
+    data-url="/es/vinos/altitud-malbec-2023.html">
+    🛒 Agregar al carrito
+  </button>
 
-      <button class="btn-add-to-cart"
-        data-id="altitud-malbec-2023"
-        data-name="Altitud Malbec 2023"
-        data-price="20.90/botella(0.75L)"
-        data-image="https://www.1000malbecs.com/images/large/altitud-malbec-2023.jpg"
-        data-url="/es/vinos/altitud-malbec-2023.html">
-        🛒 Agregar al carrito
-      </button>
 
       <p><b>Express Checkout</b></p>
 
@@ -254,7 +248,7 @@
     <div class="card">
       <img src="https://www.1000malbecs.com/images/small/raices-malbec-2024.jpg" alt="Raices Malbec 2024 2024">
       <h4>Raices Malbec 2024</h4>
-      <p>€13.99</p>
+      <p>€8.99</p>
       <a href="/es/vinos/raices-malbec-2024.html">Comprar</a>
       
       <div class="overlay">
@@ -321,56 +315,6 @@
           <hr style="border-color: rgba(255,255,255,0.3); margin: 10px 0 8px;">
           <p style="font-style: italic; margin-top: 6px; line-height: 1.35;">
             Ideal para dos personas o para probar.
-          </p>
-        
-      </div>
-    </div>
-    
-    <div class="card">
-      <img src="https://www.1000malbecs.com/images/small/andeluna-malbec-rose.jpg" alt="Andeluna Malbec Rose 2024">
-      <h4>Andeluna Malbec Rose</h4>
-      <p>€9.40</p>
-      <a href="/es/vinos/andeluna-malbec-rose.html">Comprar</a>
-      
-      <div class="overlay">
-        <p><strong>Andeluna Malbec Rose</strong></p>
-        <p style="margin-top: 8px;"><strong>Bodega:</strong> Andeluna</p>
-        <p><strong>Región:</strong> Gualtallary</p>
-        <p><strong>Altura:</strong> 1300 msnm</p>
-        
-        
-          <p><strong>Alcohol:</strong> 12.5%</p>
-        
-
-        
-          <hr style="border-color: rgba(255,255,255,0.3); margin: 10px 0 8px;">
-          <p style="font-style: italic; margin-top: 6px; line-height: 1.35;">
-            Sin notas de cata disponibles.
-          </p>
-        
-      </div>
-    </div>
-    
-    <div class="card">
-      <img src="https://www.1000malbecs.com/images/small/pasionado-malbec-2020.jpg" alt="Pasionado Malbec 2020 2020">
-      <h4>Pasionado Malbec 2020</h4>
-      <p>€38.99</p>
-      <a href="/es/vinos/pasionado-malbec-2020.html">Comprar</a>
-      
-      <div class="overlay">
-        <p><strong>Pasionado Malbec 2020</strong></p>
-        <p style="margin-top: 8px;"><strong>Bodega:</strong> Andeluna</p>
-        <p><strong>Región:</strong> Gualtallary</p>
-        <p><strong>Altura:</strong> 1300 msnm</p>
-        
-        
-          <p><strong>Alcohol:</strong> 15.0%</p>
-        
-
-        
-          <hr style="border-color: rgba(255,255,255,0.3); margin: 10px 0 8px;">
-          <p style="font-style: italic; margin-top: 6px; line-height: 1.35;">
-            Aromas complejos de frutos rojos, violetas y especias. Boca vibrante, taninos maduros y largo final.
           </p>
         
       </div>
@@ -669,63 +613,6 @@ async function loadHeaderRating() {
 loadHeaderRating();
 </script>
     <!-- OTROS VINOS DE LA MISMA REGIÓN -->
-    
-    <h3 style="color: var(--primary); margin-top: 50px;">Otros vinos de Gualtallary</h3>
-    <div class="grid">
-      
-      <div class="card">
-        <img src="https://www.1000malbecs.com/images/small/caminante-de-los-mundos-blend-bio-2021.jpg" alt="Caminante de los Mundos Blend Bio 2021 2021">
-        <h4>Caminante de los Mundos Blend Bio 2021</h4>
-        <p>€14.69</p>
-        <a href="/es/vinos/caminante-de-los-mundos-blend-bio-2021.html">Comprar</a>
-        
-        <div class="overlay">
-          <p><strong>Caminante de los Mundos Blend Bio 2021</strong></p>
-          
-          <p style="margin-top: 8px;"><strong>Bodega:</strong> Jasmine Monet</p>
-          <p><strong>Región:</strong> Gualtallary</p>
-          <p><strong>Altura:</strong> 1250 msnm</p>
-          
-          
-            <p><strong>Alcohol:</strong> 14.0%</p>
-          
-
-          
-            <hr style="border-color: rgba(255,255,255,0.3); margin: 10px 0 8px;">
-            <p style="font-style: italic; margin-top: 6px; line-height: 1.35;">
-              Color rojo violáceo. A la nariz predominan los frutos rojos y negros. Delicadas notas de tabaco y vainilla. Gran concentración y estructura, en boca se perci...
-            </p>
-          
-        </div>
-      </div>
-      
-      <div class="card">
-        <img src="https://www.1000malbecs.com/images/small/estate-selection-red-blend-2024.jpg" alt="Estate Selection Red Blend 2024 2024">
-        <h4>Estate Selection Red Blend 2024</h4>
-        <p>€15.95</p>
-        <a href="/es/vinos/estate-selection-red-blend-2024.html">Comprar</a>
-        
-        <div class="overlay">
-          <p><strong>Estate Selection Red Blend 2024</strong></p>
-          
-          <p style="margin-top: 8px;"><strong>Bodega:</strong> Chakana</p>
-          <p><strong>Región:</strong> Gualtallary</p>
-          <p><strong>Altura:</strong> 1300 msnm</p>
-          
-          
-            <p><strong>Alcohol:</strong> 13.5%</p>
-          
-
-          
-            <hr style="border-color: rgba(255,255,255,0.3); margin: 10px 0 8px;">
-            <p style="font-style: italic; margin-top: 6px; line-height: 1.35;">
-              Nuestro Estate Selection Red Blend en la copa se muestra intenso, de un color rojo granate y de profundidad media alta. En la nariz expresa su carácter compl...
-            </p>
-          
-        </div>
-      </div>
-      
-    </div>
     
     
 <!-- MINI CART DRAWER -->
