@@ -620,6 +620,7 @@ async function payWithStripeCard() {
       const orderData = {
         orderId: "ORD-" + Date.now().toString().slice(-8),
         date: new Date().toLocaleDateString('de-DE'),
+        language: "de",
         customer: { 
           name, 
           email, 
@@ -810,6 +811,7 @@ function renderPayPalButton() {
         const orderData = {
           orderId: "PP-" + order.id.slice(-8),
           date: new Date().toLocaleDateString('de-DE'),
+          language: "de",   // ← agregar esto
           customer: {
             name: (order.payer?.name?.given_name || "") + " " + (order.payer?.name?.surname || "PayPal-Kunde"),
             email: order.payer?.email_address || "kunde@beispiel.com",
