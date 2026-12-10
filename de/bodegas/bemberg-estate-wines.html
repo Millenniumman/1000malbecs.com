@@ -710,17 +710,7 @@ La cuidadosa búsqueda de la perfección es un valor que se ha transmitido de ge
       
     </div>
     <h3>Bemberg Estate La Linterna Malbec 2016</h3>
-    # Availability
-    if col_availability:
-        raw_avail = str(p.get(col_availability, '')).lower().strip()
-        if raw_avail in ['out_of_stock', 'agotado', 'ausverkauft', 'sold out', 'sin stock']:
-            p['availability'] = 'out_of_stock'
-        elif raw_avail in ['on_request', 'por encargo', 'auf anfrage', 'preorder']:
-            p['availability'] = 'on_request'
-        else:
-            p['availability'] = 'in_stock'
-    else:
-        p['availability'] = 'in_stock'
+        
     <!-- BLOQUE DE PRECIO NUEVO -->
     
     <div class="price-container">
