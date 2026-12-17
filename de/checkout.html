@@ -1111,18 +1111,52 @@ document.addEventListener('DOMContentLoaded', function () {
   updateCheckoutTotals();
 });
   </script>
-  <script>
+<script>
 document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.paypal form, .pay-option.paypal').forEach(el => {
-        el.addEventListener('click', function() {
-            setTimeout(() => {
-                window.scrollTo({
-                    top: document.body.scrollHeight,
-                    behavior: 'smooth'
-                });
-            }, 200);
+    
+    // Función para hacer scroll hacia abajo
+    function scrollToPayPal() {
+        setTimeout(() => {
+            window.scrollBy({
+                top: 250,
+                behavior: 'smooth'
+            });
+        }, 400);
+    }
+
+    // Escuchar clics en todo el documento (porque PayPal se carga después)
+    document.addEventListener('click', function(e) {
+        const target = e.target;
+        
+        // Detectar si se hizo clic en un botón o imagen de PayPal
+        if (
+            target.closest('.paypal') ||
+            target.closest('form[action*="paypal"]') ||
+            target.closest('[name="submit"]') ||
+            (target.tagName === 'IMG' && target.src && target.src.includes('paypal'))
+        ) {
+            scrollToPayPal();
+        }
+    });
+
+    // Segunda opción: observar cuando aparece el iframe de PayPal
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            mutation.addedNodes.forEach(function(node) {
+                if (node.nodeType === 1 && 
+                   (node.id && node.id.includes('paypal') || 
+                    node.className && node.className.toString().includes('paypal'))) {
+                    scrollToPayPal();
+                }
+            });
         });
     });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
 });
 </script>
 </body>
