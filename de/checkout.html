@@ -1111,5 +1111,19 @@ document.addEventListener('DOMContentLoaded', function () {
   updateCheckoutTotals();
 });
   </script>
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.paypal form, .pay-option.paypal').forEach(el => {
+        el.addEventListener('click', function() {
+            setTimeout(() => {
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }, 200);
+        });
+    });
+});
+</script>
 </body>
 </html>
