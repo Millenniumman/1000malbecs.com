@@ -1111,5 +1111,33 @@ document.addEventListener('DOMContentLoaded', function () {
   updateCheckoutTotals();
 });
   </script>
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Detectar clics en botones de PayPal
+    const paypalButtons = document.querySelectorAll('.paypal, .pay-option.paypal, form[action*="paypal"]');
+    
+    paypalButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            // Pequeño delay para que PayPal abra su menú
+            setTimeout(() => {
+                // Buscar el contenedor del botón y scrollear un poco más abajo
+                const container = this.closest('.payment-section') || this.closest('.pay-option') || this;
+                container.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+                
+                // Scroll adicional hacia abajo para asegurar que se vea el menú de PayPal
+                setTimeout(() => {
+                    window.scrollBy({
+                        top: 150,
+                        behavior: 'smooth'
+                    });
+                }, 300);
+            }, 100);
+        });
+    });
+});
+</script>
 </body>
 </html>
