@@ -24,11 +24,10 @@
             text-align: center;
             box-shadow: 0 4px 10px rgba(0,0,0,0.08);
             position: relative;
-            overflow: hidden;
             transition: transform 0.2s;
         }
         .pack-card:hover { transform: translateY(-5px); }
-        .pack-card img { width: 220px; height: 220px; object-fit: contain; margin: 0 auto 15px; }
+        .pack-card img { width: 220px; height: 220px; object-fit: contain; margin: 0 auto 15px; display: block; }
         .pack-card h3 { color: #4A2C59; font-size: 18px; margin: 10px 0; min-height: 50px; }
         .pack-card .price { font-size: 20px; color: #4A2C59; font-weight: 600; margin: 10px 0; }
         .pack-card .buy-button {
@@ -39,6 +38,8 @@
             border-radius: 5px;
             text-decoration: none;
             margin-top: 10px;
+            position: relative;
+            z-index: 2;
         }
         .pack-card .buy-button:hover { background: #5A1D39; }
         
@@ -46,15 +47,16 @@
             display: none;
             position: absolute;
             top: 0; left: 0;
-            width: 100%; height: 100%;
+            width: 100%; height: calc(100% - 70px); /* deja espacio para el botón */
             background: rgba(74, 44, 89, 0.94);
             color: white;
-            padding: 30px 20px;
+            padding: 25px 20px;
             box-sizing: border-box;
             text-align: left;
             font-size: 14px;
             line-height: 1.6;
             overflow-y: auto;
+            border-radius: 10px 10px 0 0;
         }
         .pack-card:hover .overlay { display: block; }
         .overlay p { margin: 8px 0; }
@@ -79,7 +81,7 @@ Wähle eines unserer Packs und teile die Liebe zum Malbec.</p>
         <div class="packs-grid">
             
             <div class="pack-card">
-                <img src="/images/small/pack-valle-de-uco-6-botellas.jpgPack Valles Calchaquíes 6 botellas" alt="Pack Valle de Uco 6 botellas" onerror="this.src='/images/placeholder.jpg';">
+                <img src="/images/small/pack-valle-de-uco-6-botellas.jpg" alt="Pack Valle de Uco 6 botellas" onerror="this.src='/images/placeholder.jpg';">
                 <h3>Pack Valle de Uco 6 botellas</h3>
                 <p class="price">148.85</p>
                 <a href="/de/vinos/pack-valle-de-uco-6-botellas.html" class="buy-button">Pack ansehen</a>
@@ -91,13 +93,13 @@ Wähle eines unserer Packs und teile die Liebe zum Malbec.</p>
                     <p><strong>Höhe:</strong> 1100-1400</p>
                     <p><strong>Jahrgang:</strong> Varios</p>
                     
-                    <p style="margin-top:15px;"><strong>Info:</strong> Descubrí el Valle de Uco en un solo pack. Seis Malbecs de Gualtallary y Tupungato que muestran la frescura, la mineralidad y la elegancia de la altura mendocina. Ideal para comparar estilos de Vinos de Potrero y Andeluna. Incluye: El Debut 2022, Gran Potrero 2023, Potrero Reserva 2024, Pasionado Malbec 2020, Andeluna Blanc de Malbec 2024 y Andeluna Malbec Rosé. Envío sin cargo.</p>
+                    <p style="margin-top:15px;">Descubrí el Valle de Uco en un solo pack. Seis Malbecs de Gualtallary y Tupungato que muestran la frescura, la mineralidad y la elegancia de la altura mendocina. Ideal para comparar estilos de Vinos de Potrero y Andeluna. Incluye: El Debut 2022, Gran Potrero 2023, Potrero Reserva 2024, Pasionado Malbec 2020, Andeluna Blanc de Malbec 2024 y Andeluna Malbec Rosé. Envío sin cargo.</p>
                     
                 </div>
             </div>
             
             <div class="pack-card">
-                <img src="/images/small/pack-valles-calchaquies-6-botellas.jpgPack Luján de Cuyo / Agrelo 6 botellas" alt="Pack Valles Calchaquíes 6 botellas" onerror="this.src='/images/placeholder.jpg';">
+                <img src="/images/small/pack-valles-calchaquies-6-botellas.jpg" alt="Pack Valles Calchaquíes 6 botellas" onerror="this.src='/images/placeholder.jpg';">
                 <h3>Pack Valles Calchaquíes 6 botellas</h3>
                 <p class="price">85.66</p>
                 <a href="/de/vinos/pack-valles-calchaquies-6-botellas.html" class="buy-button">Pack ansehen</a>
@@ -109,13 +111,13 @@ Wähle eines unserer Packs und teile die Liebe zum Malbec.</p>
                     <p><strong>Höhe:</strong> 1800-2300</p>
                     <p><strong>Jahrgang:</strong> Varios</p>
                     
-                    <p style="margin-top:15px;"><strong>Info:</strong> La altura extrema de Salta en un pack. Colomé y Amalaya en seis botellas que van desde la frescura del Auténtico y el Estate hasta el carácter vibrante de Amalaya. Incluye un rosado de altura. Contiene: Colomé Auténtico Malbec 2021, Colomé Estate Malbec 2020 (x2), Amalaya Malbec 2023 (x2) y Amalaya Rosado 2025. Envío sin cargo.</p>
+                    <p style="margin-top:15px;">La altura extrema de Salta en un pack. Colomé y Amalaya en seis botellas que van desde la frescura del Auténtico y el Estate hasta el carácter vibrante de Amalaya. Incluye un rosado de altura. Contiene: Colomé Auténtico Malbec 2021, Colomé Estate Malbec 2020 (x2), Amalaya Malbec 2023 (x2) y Amalaya Rosado 2025. Envío sin cargo.</p>
                     
                 </div>
             </div>
             
             <div class="pack-card">
-                <img src="/images/small/pack-lujan-de-cuyo-agrelo-6-botellas.jpgPack San Rafael 6 botellas" alt="Pack Luján de Cuyo / Agrelo 6 botellas" onerror="this.src='/images/placeholder.jpg';">
+                <img src="/images/small/pack-lujan-de-cuyo-agrelo-6-botellas.jpg" alt="Pack Luján de Cuyo / Agrelo 6 botellas" onerror="this.src='/images/placeholder.jpg';">
                 <h3>Pack Luján de Cuyo / Agrelo 6 botellas</h3>
                 <p class="price">118.69</p>
                 <a href="/de/vinos/pack-lujan-de-cuyo-agrelo-6-botellas.html" class="buy-button">Pack ansehen</a>
@@ -127,13 +129,13 @@ Wähle eines unserer Packs und teile die Liebe zum Malbec.</p>
                     <p><strong>Höhe:</strong> 900-1100</p>
                     <p><strong>Jahrgang:</strong> Varios</p>
                     
-                    <p style="margin-top:15px;"><strong>Info:</strong> El clásico Mendoza de Agrelo y Luján de Cuyo. Chakana biodinámico y La Dolfina en seis botellas que combinan fruta, estructura y frescura. Perfecto para conocer el Malbec de la zona más tradicional. Incluye: Nuna Malbec Bio 2022, Nuna Rosé 2022, Ayni Malbec 2024, La Dolfina Reserve Malbec 2020, La Dolfina Malbec 2021 y La Dolfina Rosé 2024. Envío sin cargo.</p>
+                    <p style="margin-top:15px;">El clásico Mendoza de Agrelo y Luján de Cuyo. Chakana biodinámico y La Dolfina en seis botellas que combinan fruta, estructura y frescura. Perfecto para conocer el Malbec de la zona más tradicional. Incluye: Nuna Malbec Bio 2022, Nuna Rosé 2022, Ayni Malbec 2024, La Dolfina Reserve Malbec 2020, La Dolfina Malbec 2021 y La Dolfina Rosé 2024. Envío sin cargo.</p>
                     
                 </div>
             </div>
             
             <div class="pack-card">
-                <img src="/images/small/pack-san-rafael-6-botellas.jpgPack Patagonia Malma 3 botellas" alt="Pack San Rafael 6 botellas" onerror="this.src='/images/placeholder.jpg';">
+                <img src="/images/small/pack-san-rafael-6-botellas.jpg" alt="Pack San Rafael 6 botellas" onerror="this.src='/images/placeholder.jpg';">
                 <h3>Pack San Rafael 6 botellas</h3>
                 <p class="price">66.14</p>
                 <a href="/de/vinos/pack-san-rafael-6-botellas.html" class="buy-button">Pack ansehen</a>
@@ -145,13 +147,13 @@ Wähle eines unserer Packs und teile die Liebe zum Malbec.</p>
                     <p><strong>Höhe:</strong> 700-800</p>
                     <p><strong>Jahrgang:</strong> Varios</p>
                     
-                    <p style="margin-top:15px;"><strong>Info:</strong> Seis Malbecs de Casa Araujo, el oasis de San Rafael. Desde el joven Varietal hasta el Roble y el Mimi, un recorrido por el estilo frutal y amable del sur mendocino. Incluye: Varietal 2023, Roble 2023 (x2), Mimi 2023, Nucha 2023 y Graciano Reserva Blend 2023. Envío sin cargo.</p>
+                    <p style="margin-top:15px;">Seis Malbecs de Casa Araujo, el oasis de San Rafael. Desde el joven Varietal hasta el Roble y el Mimi, un recorrido por el estilo frutal y amable del sur mendocino. Incluye: Varietal 2023, Roble 2023 (x2), Mimi 2023, Nucha 2023 y Graciano Reserva Blend 2023. Envío sin cargo.</p>
                     
                 </div>
             </div>
             
             <div class="pack-card">
-                <img src="/images/small/pack-patagonia-malma-3-botellas.jpgPack Malbecs de Altura 6 botellas" alt="Pack Patagonia Malma 3 botellas" onerror="this.src='/images/placeholder.jpg';">
+                <img src="/images/small/pack-patagonia-malma-3-botellas.jpg" alt="Pack Patagonia Malma 3 botellas" onerror="this.src='/images/placeholder.jpg';">
                 <h3>Pack Patagonia Malma 3 botellas</h3>
                 <p class="price">71.56</p>
                 <a href="/de/vinos/pack-patagonia-malma-3-botellas.html" class="buy-button">Pack ansehen</a>
@@ -163,7 +165,7 @@ Wähle eines unserer Packs und teile die Liebe zum Malbec.</p>
                     <p><strong>Höhe:</strong> 300-400</p>
                     <p><strong>Jahrgang:</strong> Varios</p>
                     
-                    <p style="margin-top:15px;"><strong>Info:</strong> Tres expresiones de Malma en San Patricio del Chañar. Universo, Chacra La Papay y Reserva de Familia: frescura patagónica y carácter de Neuquén en un pack reducido. Incluye: Universo Malbec 2024, Chacra La Papay Malbec 2024 y Reserva de Familia 2024. Envío sin cargo.</p>
+                    <p style="margin-top:15px;">Tres expresiones de Malma en San Patricio del Chañar. Universo, Chacra La Papay y Reserva de Familia: frescura patagónica y carácter de Neuquén en un pack reducido. Incluye: Universo Malbec 2024, Chacra La Papay Malbec 2024 y Reserva de Familia 2024. Envío sin cargo.</p>
                     
                 </div>
             </div>
@@ -181,7 +183,7 @@ Wähle eines unserer Packs und teile die Liebe zum Malbec.</p>
                     <p><strong>Höhe:</strong> 1100-2300</p>
                     <p><strong>Jahrgang:</strong> Varios</p>
                     
-                    <p style="margin-top:15px;"><strong>Info:</strong> Seis Malbecs cultivados a más de 1000 metros sobre el nivel del mar. Valle de Uco, Altamira y Valles Calchaquíes en un mismo pack: frescura, tensión y la firma de la altura argentina. Incluye: Gran Potrero 2023, Andeluna Blanc de Malbec 2024, Altitud Malbec 2023, Ayni Malbec 2024, Colomé Auténtico 2021 y Amalaya Malbec 2023. Envío sin cargo.</p>
+                    <p style="margin-top:15px;">Seis Malbecs cultivados a más de 1000 metros sobre el nivel del mar. Valle de Uco, Altamira y Valles Calchaquíes en un mismo pack: frescura, tensión y la firma de la altura argentina. Incluye: Gran Potrero 2023, Andeluna Blanc de Malbec 2024, Altitud Malbec 2023, Ayni Malbec 2024, Colomé Auténtico 2021 y Amalaya Malbec 2023. Envío sin cargo.</p>
                     
                 </div>
             </div>
@@ -199,7 +201,7 @@ Wähle eines unserer Packs und teile die Liebe zum Malbec.</p>
                     <p><strong>Höhe:</strong> 900-1100</p>
                     <p><strong>Jahrgang:</strong> nan</p>
                     
-                    <p style="margin-top:15px;"><strong>Info:</strong> Los vinos de Adolfo Cambiaso, el mejor jugador de polo del mundo. Cuatro expresiones del estilo clásico y elegante de Agrelo: desde el Blend Grand Reserve hasta el Rosé. Ideal para descubrir el carácter de La Dolfina. Incluye: La Dolfina Blend Grand Reserve 2021, La Dolfina Reserve Malbec 2020, La Dolfina Malbec 2021 y La Dolfina Rosé 2024. Envío sin cargo.</p>
+                    <p style="margin-top:15px;">Los vinos de Adolfo Cambiaso, el mejor jugador de polo del mundo. Cuatro expresiones del estilo clásico y elegante de Agrelo: desde el Blend Grand Reserve hasta el Rosé. Ideal para descubrir el carácter de La Dolfina. Incluye: La Dolfina Blend Grand Reserve 2021, La Dolfina Reserve Malbec 2020, La Dolfina Malbec 2021 y La Dolfina Rosé 2024. Envío sin cargo.</p>
                     
                 </div>
             </div>
